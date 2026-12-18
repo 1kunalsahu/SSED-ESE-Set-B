@@ -72,6 +72,23 @@ The frontend copies Angular's actual `dist/food-ui/browser` output into Nginx. N
 ./scripts/capture-output.ps1
 ```
 
+For browser evidence and the report, install the tooling outside application dependencies:
+
+```powershell
+npm install --prefix .tools/report --ignore-scripts playwright@1.58.2
+node scripts/screenshots.cjs
+# Set these to your actual details and recorded submission URLs first.
+$env:STUDENT_NAME='YOUR FULL NAME'
+$env:ROLL_NUMBER='YOUR ROLL NUMBER'
+$env:DOCKER_USER='YOUR DOCKER HUB USERNAME'
+$env:PR_URL='YOUR ACTUAL PULL REQUEST URL'
+node scripts/report.cjs
+# Install pymupdf into an isolated Python environment, then:
+./.venv/Scripts/python.exe scripts/render-report.py docs/report/YOUR_REPORT.pdf
+```
+
+The report generator requires real verification and order response files and refuses to invent student identity. Review every rendered PDF page before submission. Screenshots require the live deployment and Edge; no evidence image is synthesized.
+
 If Kind is installed globally, replace `./.tools/kind.exe` with `kind`.
 
 For images already pushed to Docker Hub:
@@ -206,6 +223,8 @@ Never treat a skipped or unexecuted requirement as passed. Screenshots are colle
 - Port occupied: change Kind hostPort mappings before cluster creation or use port-forwarding on different host ports.
 
 ## Limitations and cleanup
+
+The supplied Angular 18 dependency tree currently reports 62 npm audit findings, including four critical findings in build tooling. The audit JSON is retained in docs/evidence/frontend-audit.json. npm's recommended fixes require a major Angular migration; the supplied application version is retained for this examination deployment. The production frontend image contains only Nginx and compiled static assets, but this does not resolve framework advisories. Review dependency updates before using the project beyond the local demonstration.
 
 Prometheus and Grafana use ephemeral storage; their runtime history resets when those pods are replaced, while dashboards, data source and alert are reproducible from Git. MySQL data survives pod replacement but deleting the Kind cluster deletes its local volumes. There is no payment processing, durable order storage, external notification contact point, or public hosting requirement.
 

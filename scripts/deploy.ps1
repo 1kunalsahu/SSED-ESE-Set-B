@@ -3,8 +3,8 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function K { & kubectl --context $Context @args; if ($LASTEXITCODE -ne 0) { throw "kubectl failed: $args" } }
 K apply -f k8s/00-namespace.yaml
-& kubectl --context $Context -n food-ordering get secret food-secrets -o name 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) {
+$existingSecret = K -n food-ordering get secret food-secrets --ignore-not-found -o name
+if (-not $existingSecret) {
     function New-Password {
         $bytes = New-Object byte[] 32
         $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
