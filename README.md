@@ -6,7 +6,7 @@ Student name and university roll number: **awaiting student details**.
 
 Fork: https://github.com/1kunalsahu/SSED-ESE-Set-B  
 Upstream: https://github.com/atindeRR/SSED-ESE-Set-B  
-Pull request: **pending submission verification**.
+Pull request: https://github.com/atindeRR/SSED-ESE-Set-B/pull/149
 
 Public container repositories:
 
