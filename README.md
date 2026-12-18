@@ -6,7 +6,13 @@ Student name and university roll number: **awaiting student details**.
 
 Fork: https://github.com/1kunalsahu/SSED-ESE-Set-B  
 Upstream: https://github.com/atindeRR/SSED-ESE-Set-B  
-Pull request and registry URLs: **pending actual push and submission**.
+Pull request: **pending submission verification**.
+
+Public container repositories:
+
+- Frontend: https://hub.docker.com/r/kunal1sahu/food-frontend/tags
+- Backend: https://hub.docker.com/r/kunal1sahu/food-backend/tags
+- Published tags for both images: `1.0.0` and `latest`.
 
 The supplied Campus Eats Angular frontend and Spring Boot backend are preserved and extended with item selection, deployment configuration, monitoring, and reproducible verification. The API acknowledges demo orders; it does not persist orders. MySQL connectivity and storage persistence are verified separately.
 
