@@ -1,0 +1,14 @@
+**/node_modules/
+**/dist/
+**/target/
+.angular/
+**/.angular/
+.env
+.env.*
+!.env.example
+.tools/
+.local/
+tmp/
+*.log
+k8s/secret.local.yaml
+docs/report/*-preview-*.png
