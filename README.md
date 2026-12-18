@@ -67,7 +67,11 @@ The frontend copies Angular's actual `dist/food-ui/browser` output into Nginx. N
 
 ```powershell
 ./.tools/kind.exe create cluster --name food-ordering --config kind-config.yaml
-./.tools/kind.exe load docker-image food-frontend:1.0.0 food-backend:1.0.0 --name food-ordering
+docker pull mysql:8.4
+docker pull prom/prometheus:v3.5.0
+docker pull grafana/grafana:12.1.1
+docker pull registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0
+./scripts/load-images.ps1
 ./scripts/deploy.ps1
 ./scripts/capture-output.ps1
 ```
@@ -214,6 +218,7 @@ Never treat a skipped or unexecuted requirement as passed. Screenshots are colle
 
 - Docker pipe unavailable: start Docker Desktop and use Linux containers.
 - ImagePullBackOff: check image tags, registry access, and load local images into this exact Kind cluster.
+- Kind import reports a missing content digest: use scripts/load-images.ps1 to export only linux/amd64. Docker 29's multi-platform image store can otherwise reference platform content that has not been downloaded locally.
 - Pending PVC: inspect the cluster's default StorageClass and PVC events.
 - Backend starting: inspect MySQL readiness, Secret keys, JDBC Service DNS and backend logs. Do not delete the database Secret on an existing initialized PVC.
 - Nginx 502: wait for backend readiness and inspect backend Service endpoints.

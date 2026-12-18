@@ -1,4 +1,4 @@
-param([string]$Context = 'kind-food-ordering', [string]$RegistryUser = '', [string]$Version = '1.0.0')
+param([string]$Context = 'kind-food-ordering', [string]$RegistryUser = '', [string]$Version = '1.0.0', [switch]$SkipMonitoring, [switch]$SkipWait)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function K { & kubectl --context $Context @args; if ($LASTEXITCODE -ne 0) { throw "kubectl failed: $args" } }
@@ -33,7 +33,10 @@ if ($RegistryUser) {
     K -n food-ordering set image deployment/frontend "frontend=${RegistryUser}/food-frontend:$Version"
     K -n food-ordering set image deployment/backend "backend=${RegistryUser}/food-backend:$Version"
 }
-K apply -k monitoring
-foreach ($deployment in 'mysql','backend','frontend','kube-state-metrics','prometheus','grafana') {
-    K -n food-ordering rollout status deployment/$deployment --timeout=600s
+if (-not $SkipMonitoring) { K apply -k monitoring }
+if (-not $SkipWait) {
+    $deployments = if ($SkipMonitoring) { @('mysql','backend','frontend') } else { @('mysql','backend','frontend','kube-state-metrics','prometheus','grafana') }
+    foreach ($deployment in $deployments) {
+        K -n food-ordering rollout status deployment/$deployment --timeout=600s
+    }
 }
